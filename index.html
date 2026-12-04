@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSB BrainQuest</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #171b50, #5636a5);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    color: #25234b;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 30px #1115;
+}
+
+h1 {
+    color: #5636a5;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #777;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #5636a5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+.answer {
+    background: #eeeafa;
+    color: #30245b;
+    text-align: left;
+}
+
+.answer:disabled {
+    opacity: 1;
+}
+
+#quiz, #result {
+    display: none;
+}
+
+#feedback {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#progress {
+    color: #777;
+    margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="home">
+    <h1>🧠 CSB BrainQuest</h1>
+    <p class="subtitle">Computer Science Section B</p>
+    <p>Test your knowledge and challenge your mind!</p>
+
+<input type="text" id="playerName"
+placeholder="Enter your name"
+style="width:100%; padding:14px; border-radius:10px; border:1px solid #ccc;">
+
+<button onclick="startQuiz()">START QUIZ</button>
+
+<p id="bestScore">Best Score: 0</p>
+</div>
+
+<div id="quiz">
+    <h2>CSB BrainQuest</h2>
+    <p id="progress"></p>
+    <h3 id="question"></h3>
+
+    <div id="answers"></div>
+
+    <p id="feedback"></p>
+    <button id="next" onclick="nextQuestion()" style="display:none">
+        NEXT QUESTION
+    </button>
+</div>
+
+<div id="result">
+    <h1>🎉 Quiz Finished!</h1>
+    <h2 id="score"></h2>
+    <p id="message"></p>
+    <button onclick="startQuiz()">PLAY AGAIN</button>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+{
+question: "What does HTML stand for?",
+answers: ["A. Hyper Text Markup Language", "B. High Text Machine Language", "C. Hyper Tool Multi Language", "D. Home Text Language"],
+correct: 0
+},
+{
+question: "What is CSS used for?",
+answers: ["A. Database", "B. Styling web pages", "C. Programming games", "D. Sending emails"],
+correct: 1
+},
+{
+question: "Which language is used in Android development?",
+answers: ["A. HTML", "B. CSS", "C. Java", "D. SQL"],
+correct: 2
+},
+{
+question: "What does CPU stand for?",
+answers: ["A. Central Processing Unit", "B. Computer Personal Unit", "C. Central Program Unit", "D. Control Processing Unit"],
+correct: 0
+},
+{
+question: "Which one is an input device?",
+answers: ["A. Monitor", "B. Printer", "C. Keyboard", "D. Speaker"],
+correct: 2
+},
+{
+question: "Which language is known for its simple syntax?",
+answers: ["A. Python", "B. HTML", "C. CSS", "D. SQL"],
+correct: 0
+},
+{
+question: "What does RAM stand for?",
+answers: ["A. Read Access Memory", "B. Random Access Memory", "C. Run All Memory", "D. Real Application Memory"],
+correct: 1
+},
+{
+question: "Which symbol is used for comments in Python?",
+answers: ["A. //", "B. <!-- -->", "C. #", "D. **"],
+correct: 2
+},
+{
+question: "What is an algorithm?",
+answers: ["A. A computer device", "B. A step-by-step solution", "C. A website", "D. A database"],
+correct: 1
+},
+{
+question: "Which one is a database management system?",
+answers: ["A. MySQL", "B. HTML", "C. CSS", "D. Paint"],
+correct: 0
+},
+{
+question: "What does SQL stand for?",
+answers: ["A. Simple Question Language", "B. Structured Query Language", "C. System Quick Language", "D. Standard Quality Language"],
+correct: 1
+},
+{
+question: "Which device displays computer output?",
+answers: ["A. Mouse", "B. Keyboard", "C. Monitor", "D. Scanner"],
+correct: 2
+},
+{
+question: "Which HTML tag creates a paragraph?",
+answers: ["A. <h1>", "B. <p>", "C. <img>", "D. <table>"],
+correct: 1
+},
+{
+question: "Which CSS property changes text color?",
+answers: ["A. font-size", "B. background", "C. color", "D. margin"],
+correct: 2
+},
+{
+question: "Which keyword creates a class in Java?",
+answers: ["A. class", "B. create", "C. object", "D. newclass"],
+correct: 0
+},
+{
+question: "What is the brain of the computer commonly called?",
+answers: ["A. Mouse", "B. CPU", "C. Monitor", "D. Keyboard"],
+correct: 1
+},
+{
+question: "Which of these is an operating system?",
+answers: ["A. Windows", "B. HTML", "C. MySQL", "D. Java"],
+correct: 0
+},
+{
+question: "What does URL stand for?",
+answers: ["A. Universal Reading Link", "B. Uniform Resource Locator", "C. User Record List", "D. United Resource Language"],
+correct: 1
+},
+{
+question: "Which data type stores true or false?",
+answers: ["A. String", "B. Integer", "C. Boolean", "D. Float"],
+correct: 2
+},
+{
+question: "What is the main purpose of a database?",
+answers: ["A. To store and organize data", "B. To play music", "C. To draw pictures", "D. To browse websites"],
+correct: 0
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let timeLeft = 15;
+let timer;
+
+function startQuiz() {
+  const name = localStorage.getItem("playerName");
+let bestScore = Number(localStorage.getItem("bestScore")) || 0;
+
+if (score > bestScore) {
+    bestScore = score;
+    localStorage.setItem("bestScore", bestScore);
+    localStorage.setItem("bestPlayer", name);
+}
+
+document.getElementById("bestScore").innerText =
+    "Best Score: " + bestScore +
+    " | Player: " + (localStorage.getItem("bestPlayer") || name);
+    current = 0;
+    score = 0;
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+
+    showQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+timeLeft = 15;
+clearInterval(timer);
+startTimer();
+    document.getElementById("progress").innerText =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("question").innerText =
+        questions[current].question;
+
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("next").style.display = "none";
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    questions[current].answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.className = "answer";
+        btn.onclick = () => checkAnswer(index);
+        answers.appendChild(btn);
+    });
+}
+
+
+function startTimer() {
+    document.getElementById("progress").innerText =
+        "Question " + (current + 1) +
+        " of " + questions.length +
+        " | Time: " + timeLeft + "s";
+
+    timer = setInterval(function() {
+        timeLeft--;
+
+        document.getElementById("progress").innerText =
+            "Question " + (current + 1) +
+            " of " + questions.length +
+            " | Time: " + timeLeft + "s";
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            checkAnswer(-1);
+        }
+    }, 1000);
+}
+
+  function checkAnswer(index) {
+    if (answered) return;
+
+    answered = true;
+    clearInterval(timer);
+    const correct = questions[current].correct;
+    const buttons = document.querySelectorAll(".answer");
+
+    if (index === correct) {
+        score++;
+        document.getElementById("feedback").innerText =
+            "✅ Correct Answer!";
+    } else {
+        document.getElementById("feedback").innerText =
+            "❌ Wrong Answer! Correct answer: " +
+            questions[current].answers[correct];
+    }
+
+    buttons.forEach(btn => btn.disabled = true);
+
+    document.getElementById("next").style.display = "block";
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+
+function showResult() {
+
+    const name = localStorage.getItem("playerName") || "Player";
+    let bestScore = Number(localStorage.getItem("bestScore")) || 0;
+
+    if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("bestScore", bestScore);
+        localStorage.setItem("bestPlayer", name);
+    }
+
+    const bestPlayer = localStorage.getItem("bestPlayer") || name;
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").innerText =
+        "Your Score: " + score + " / " + questions.length;
+
+    document.getElementById("message").innerText =
+        (score >= 3 ? "Excellent work! Keep it up!" : "Good try! Keep practicing!") +
+        "\n🏆 Best Score: " + bestScore +
+        "\n👤 Best Player: " + bestPlayer;
+
+    document.getElementById("bestScore").innerText =
+        "Best Score: " + bestScore;
+}
+
+  
+</script>
+
+</body>
+</html>
