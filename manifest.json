@@ -1,0 +1,11 @@
+
+{
+  "name": "CSB BrainQuest",
+  "short_name": "BrainQuest",
+  "description": "Computer Science Section B Quiz Game",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4B0082",
+  "theme_color": "#6A0DAD"
+}
